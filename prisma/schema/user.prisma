@@ -1,0 +1,16 @@
+model User {
+  id         Int        @id @default(autoincrement())
+  name       String
+  email      String     @unique
+  password   String?
+  needPasswordChange Boolean    @default(true)
+  role       Role       @default(USER)
+  phone      String?
+  picture    String?
+  status     UserStatus @default(ACTIVE)
+  isVerified Boolean    @default(false)
+  createdAt  DateTime   @default(now())
+  updatedAt  DateTime   @updatedAt()
+
+  @@map("users")
+}
